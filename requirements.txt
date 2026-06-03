@@ -2,3 +2,6 @@ httpx>=0.27
 selectolax>=0.3.21
 feedparser>=6.0
 trafilatura>=1.8
+
+# tier 2
+youtube-transcript-api
