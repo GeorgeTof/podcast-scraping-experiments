@@ -1,3 +1,10 @@
+A collection of 3 proof-of-concept experiments validating the viability of podcast scraping for UTCN (Technical University of Cluj-Napoca) related keywords:
+- **Tier 1:** Searching only in the podcast episodes' title and descriptions
+- **Tier 2:** Searching for keywords in the youtube-hosted episodes' transcripts
+- **Tier 2 integration:** An extraction pipeline for finding the youtube links of newly published episodes
+
+The purpose of the experiments is the podcast scraping integration in the [UTCN press monitor scraper](https://github.com/GeorgeTof/UTCN-press-monitor-scraper).
+
 ## Tier 1 scraping
 *proof by `poc-podcast-1.py`*
 
@@ -53,5 +60,9 @@ The PoC successfully identified a spoken mention in the full episode, extracting
 - **Difficult Extraction of Acronyms:** YouTube's speech-to-text algorithm heavily mangles technical acronyms phonetically. For example, the spoken acronym "UTCN" was transcribed literally as "uti cine", meaning exact-match regex strings will fail to catch them.
 - **Higher Computational/Network Cost:** While vastly cheaper than downloading and processing `.mp3` files locally, making individual API calls for every single video and processing large 80,000+ character strings requires more overhead than parsing a single, lightweight RSS XML file.
 
-### Architectural Compatibility:
-[ To be discussed ]
+### **Architectural Compatibility:**
+*proof by `poc-transcript-integration.py`*
+- **Hybrid Discovery Pipeline:** Integration into the daily scraper works flawlessly by chaining lightweight audio RSS extraction with targeted YouTube metadata search. The working flow is: 
+    - `Audio RSS Feed` -> `Episode Title` -> `yt-dlp Search` -> `YouTube Link/ID` -> `Transcript Parser`.
+- **High Resolution Rate:** Successfully bypasses YouTube's anti-bot feed restrictions, finding the corresponding YouTube video hook for **48 out of 50** podcast episodes.
+- **Optimization via Caching:** To mitigate the higher overhead of transcript extraction, the system easily supports a database caching layer. By storing previously processed episode IDs, skips historical data and only processes brand-new episodes, maintaining great execution speed.
