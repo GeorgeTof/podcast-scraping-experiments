@@ -53,5 +53,5 @@ The PoC successfully identified a spoken mention in the full episode, extracting
 - **Difficult Extraction of Acronyms:** YouTube's speech-to-text algorithm heavily mangles technical acronyms phonetically. For example, the spoken acronym "UTCN" was transcribed literally as "uti cine", meaning exact-match regex strings will fail to catch them.
 - **Higher Computational/Network Cost:** While vastly cheaper than downloading and processing `.mp3` files locally, making individual API calls for every single video and processing large 80,000+ character strings requires more overhead than parsing a single, lightweight RSS XML file.
 
-#### Architectural Compatibility:
+### Architectural Compatibility:
 [ To be discussed ]

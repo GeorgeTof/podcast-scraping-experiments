@@ -5,3 +5,6 @@ trafilatura>=1.8
 
 # tier 2
 youtube-transcript-api
+
+# integration
+yt-dlp
